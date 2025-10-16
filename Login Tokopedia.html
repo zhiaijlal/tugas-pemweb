@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Masuk</title>
+<meta name="description" content="Halaman login modern dengan switch QR / Email, background image behind box. Reference only." />
+<style>
+  /* ---------- Root & reset ---------- */
+  :root{
+    --bg-1: #f3fbf7;
+    --card: #ffffff;
+    --accent: #157f4b;        /* hijau aksen */
+    --accent-2: #0b5e3a;
+    --muted: #6b7280;
+    --glass: rgba(255,255,255,0.6);
+    --radius: 14px;
+    --shadow-lg: 0 18px 50px rgba(12,38,18,0.08);
+    --shadow-sm: 0 6px 18px rgba(12,38,18,0.06);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 10% 10%, rgba(21,127,75,0.06), transparent 12%),
+      radial-gradient(900px 400px at 90% 90%, rgba(11,94,58,0.04), transparent 8%),
+      var(--bg-1);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:28px;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    color:#0f172a;
+  }
+
+  /* ---------- container (centered card with background image behind) ---------- */
+  .wrap {
+    width:100%;
+    max-width:1060px;
+    min-height:520px;
+    display:grid;
+    grid-template-columns: 1fr 420px;
+    gap:28px;
+    align-items:center;
+  }
+
+  /* decorative background panel (image behind boxes) */
+  .bg-panel{
+    position:relative;
+    border-radius:var(--radius);
+    overflow:hidden;
+    min-height:520px;
+    box-shadow:var(--shadow-lg);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:36px;
+    background-color:transparent;
+	background-image: url("./Cerydra.1024.4576436")
+  }
+
+  /* background image using inline SVG (data URI) - subtle shapes */
+  .bg-pattern{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    background-image:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='800' viewBox='0 0 1200 800'><defs><linearGradient id='g1' x1='0' x2='1'><stop stop-color='%23157f4b' stop-opacity='0.08' offset='0'/><stop stop-color='%23157f4b' stop-opacity='0' offset='1'/></linearGradient><linearGradient id='g2' x1='0' x2='1'><stop stop-color='%230b5e3a' stop-opacity='0.06' offset='0'/><stop stop-color='%230b5e3a' stop-opacity='0' offset='1'/></linearGradient></defs><rect width='1200' height='800' fill='%23ffffff' fill-opacity='0.02'/><circle cx='220' cy='140' r='220' fill='url(%23g1)' /><ellipse cx='980' cy='660' rx='360' ry='260' fill='url(%23g2)' /><path d='M0 600 Q300 450 600 600 T1200 600 L1200 800 L0 800 Z' fill='%23157f4b' fill-opacity='0.02'/></svg>");
+    background-size:cover;
+    background-position:center;
+    filter: blur(8px) saturate(115%);
+    transform: scale(1.02);
+    opacity:0.98;
+  }
+
+  /* left content card (on top of background) */
+  .left-card{
+    position:relative;
+    z-index:1;
+    width:100%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.7));
+    border-radius:12px;
+    padding:30px;
+    box-shadow:var(--shadow-sm);
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    min-height:420px;
+  }
+
+  .brand {
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+  .logo-mark{
+    width:56px;height:56px;border-radius:12px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:white;display:grid;place-items:center;font-weight:700;font-size:18px;
+  }
+  .brand h3{margin:0;font-size:18px}
+  .brand p{margin:0;color:var(--muted);font-size:13px}
+
+  .hero-title{font-size:28px;margin:6px 0 0 0;line-height:1.03}
+  .hero-desc{margin:0;color:var(--muted);font-size:15px}
+
+  .benefits{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .pill{background:rgba(16,121,63,0.08);padding:8px 12px;border-radius:999px;color:var(--accent);font-weight:600;font-size:13px}
+
+  /* ---------- right form card ---------- */
+  .right-card{
+    position:relative;
+    z-index:2;
+    background: linear-gradient(180deg, var(--card), rgba(255,255,255,0.98));
+    border-radius:var(--radius);
+    padding:28px;
+    box-shadow:var(--shadow-lg);
+    min-height:420px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+
+  .switch {
+    display:flex;
+    gap:8px;
+    align-items:center;
+    background: #f7f9fa;
+    padding:6px;
+    border-radius:999px;
+    width:fit-content;
+    margin-bottom:12px;
+  }
+  .switch button{
+    background:transparent;border:0;padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:700;
+    color:var(--muted);
+  }
+  .switch button.active{
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    color:#fff;
+    box-shadow: 0 8px 20px rgba(21,127,75,0.14);
+  }
+
+  .card-title{font-size:20px;margin:0 0 6px 0}
+  .card-sub{margin:0 0 16px 0;color:var(--muted);font-size:14px}
+
+  form{display:flex;flex-direction:column;gap:12px}
+  label{font-size:13px;color:var(--muted)}
+  input[type="text"], input[type="password"]{
+    width:100%;
+    padding:12px 14px;
+    border-radius:10px;
+    border:1px solid #e7eef0;
+    background:#fff;
+    outline:none;font-size:15px;
+  }
+  input:focus{box-shadow:0 8px 24px rgba(21,127,75,0.08); border-color:rgba(21,127,75,0.35)}
+
+  .row{display:flex;gap:12px;align-items:center;justify-content:space-between}
+  .checkbox{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:14px}
+
+  .btn{
+    display:inline-block;padding:12px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:700;font-size:15px;
+  }
+  .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;box-shadow:0 10px 28px rgba(21,127,75,0.12)}
+  .btn-ghost{background:#fff;border:1px solid #e6edf0;color:var(--muted)}
+
+  .or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin-top:6px}
+  .or hr{flex:1;border:none;height:1px;background:#eef3f2;border-radius:2px}
+
+  .socials{display:flex;gap:10px;margin-top:6px}
+  .socials button{flex:1;padding:10px;border-radius:10px;border:1px solid #e6edf0;background:#fff;cursor:pointer;font-weight:600}
+
+  /* QR area */
+  .qr-area{
+    display:grid;
+    gap:12px;
+    justify-items:center;
+    align-items:center;
+  }
+  .qr-box{
+    width:180px;height:180px;border-radius:8px;background:linear-gradient(180deg,#fff,#fbfffb);
+    display:grid;place-items:center;border:1px solid #e9f6ee;
+    box-shadow: 0 8px 24px rgba(11,94,58,0.06);
+  }
+
+  .muted{color:var(--muted)}
+  .small{font-size:13px;color:var(--muted)}
+
+  /* footer small note */
+  .foot-note{margin-top:12px;font-size:12px;color:var(--muted)}
+
+  /* responsive */
+  @media (max-width:980px){
+    .wrap{grid-template-columns: 1fr;max-width:720px}
+    .bg-panel{min-height:520px}
+    .left-card{order:2}
+    .right-card{order:1}
+  }
+  @media (max-width:520px){
+    .hero-title{font-size:22px}
+    .logo-mark{width:48px;height:48px}
+    .qr-box{width:150px;height:150px}
+  }
+</style>
+</head>
+<body>
+  <main class="wrap" aria-labelledby="main-title">
+
+    <!-- LEFT: decorative panel with background image behind content -->
+    <section class="bg-panel" aria-hidden="false">
+      <div class="bg-pattern" aria-hidden="true"></div>
+
+      <div class="left-card" role="presentation" aria-hidden="false">
+        <div class="brand">
+          <div class="logo-mark" aria-hidden="true">SL</div>
+          <div>
+            <h3>Tokopedia</h3>
+            <p>Platform Belanja</p>
+          </div>
+        </div>
+
+        <h1 class="hero-title">Platform terbaik untuk belanja dengan harga murah, cepat, dan keamanan terjamin</h1>
+        <p class="hero-desc">Kelola toko, pantau pesanan</p>
+
+        <div class="benefits" aria-hidden="true">
+          <span class="pill">Gratis ongkir</span>
+          <span class="pill">Refund mudah</span>
+          <span class="pill">Banyak voucher diskon</span>
+        </div>
+
+        <p class="small muted" style="margin-top:auto">Butuh versi penjual? <a href="#" style="color:var(--accent);font-weight:700;text-decoration:none">Daftar penjual</a></p>
+      </div>
+    </section>
+
+    <!-- RIGHT: login controls -->
+    <aside class="right-card" aria-label="Form masuk">
+      <!-- switch -->
+      <div style="display:flex;flex-direction:column">
+        <div class="switch" role="tablist" aria-label="Metode masuk">
+          <button id="btnEmail" class="active" role="tab" aria-selected="true" aria-controls="emailPanel">Email / Nomor</button>
+          <button id="btnQR" role="tab" aria-selected="false" aria-controls="qrPanel">QR Code</button>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div>
+            <h2 class="card-title" id="main-title">Masuk ke akun</h2>
+            <p class="card-sub">Pilih metode masuk: email / nomor telepon atau pindai QR.</p>
+          </div>
+        </div>
+
+        <!-- Panels -->
+        <div id="emailPanel" role="tabpanel" aria-labelledby="btnEmail">
+          <form id="loginForm" onsubmit="return handleEmailLogin(event)" autocomplete="on" novalidate>
+            <div>
+              <label for="identifier">Email atau Nomor HP</label>
+              <input id="identifier" name="identifier" type="text" inputmode="email" placeholder="Email atau No. HP" required />
+            </div>
+
+            <div>
+              <label for="password">Kata Sandi</label>
+              <input id="password" name="password" type="password" placeholder="Kata sandi" minlength="6" required />
+            </div>
+
+            <div class="row" style="align-items:center">
+              <label class="checkbox"><input id="remember" type="checkbox" /> Ingat saya</label>
+              <a href="#" class="small">Lupa kata sandi?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="submitBtn">Masuk</button>
+
+            <div class="or" aria-hidden="true">
+              <hr /><div>atau</div><hr />
+            </div>
+
+            <div class="socials" aria-hidden="true">
+              <button type="button" onclick="alert('Mock: login Google')">Google</button>
+              <button type="button" onclick="alert('Mock: login Facebook')">Facebook</button>
+            </div>
+
+            <div style="margin-top:12px;text-align:center">
+              <button type="button" class="btn btn-ghost" onclick="alert('Mock: Daftar')">Daftar Akun Baru</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="qrPanel" role="tabpanel" aria-labelledby="btnQR" hidden>
+          <div class="qr-area" aria-live="polite">
+            <div class="qr-box" id="qrBox" title="QRCode untuk login (mock)">
+              <!-- simple SVG QR-like placeholder (not a real QR generator) -->
+              <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="6" y="6" width="36" height="36" fill="#0b5e3a"/>
+                <rect x="78" y="6" width="36" height="36" fill="#0b5e3a"/>
+                <rect x="6" y="78" width="36" height="36" fill="#0b5e3a"/>
+                <rect x="48" y="48" width="12" height="12" fill="#0b5e3a"/>
+                <rect x="72" y="72" width="8" height="8" fill="#0b5e3a"/>
+                <rect x="36" y="72" width="6" height="6" fill="#0b5e3a"/>
+                <rect x="84" y="36" width="8" height="8" fill="#0b5e3a"/>
+                <rect x="56" y="84" width="6" height="6" fill="#0b5e3a"/>
+              </svg>
+            </div>
+
+            <div style="text-align:center">
+              <div class="muted">Pindai QR</div>
+              <div class="foot-note" style="margin-top:6px">Atau klik tombol jika Anda sudah memindai</div>
+              <div style="margin-top:10px">
+                <button class="btn btn-primary" onclick="simulateQrSuccess()">Sudah dipindai (simulate)</button>
+                <button class="btn btn-ghost" style="margin-left:8px" onclick="refreshQr()">Refresh QR</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="foot-note">Dengan masuk, Anda menyetujui <a href="#" style="color:var(--accent)">Syarat & Ketentuan</a> dan <a href="#" style="color:var(--accent)">Kebijakan Privasi</a>.</p>
+      </div>
+    </aside>
+
+  </main>
+
+<script>
+  // ---------- UI: switch tabs Email <-> QR ----------
+  const btnEmail = document.getElementById('btnEmail');
+  const btnQR = document.getElementById('btnQR');
+  const emailPanel = document.getElementById('emailPanel');
+  const qrPanel = document.getElementById('qrPanel');
+
+  function activateTab(tab){
+    if(tab === 'email'){
+      btnEmail.classList.add('active');
+      btnEmail.setAttribute('aria-selected','true');
+      btnQR.classList.remove('active');
+      btnQR.setAttribute('aria-selected','false');
+      emailPanel.hidden = false;
+      qrPanel.hidden = true;
+    } else {
+      btnQR.classList.add('active');
+      btnQR.setAttribute('aria-selected','true');
+      btnEmail.classList.remove('active');
+      btnEmail.setAttribute('aria-selected','false');
+      emailPanel.hidden = true;
+      qrPanel.hidden = false;
+    }
+  }
+
+  btnEmail.addEventListener('click', ()=> activateTab('email'));
+  btnQR.addEventListener('click', ()=> activateTab('qr'));
+
+  // ---------- simple client-side validation for identifier ----------
+  function isValidIdentifier(v){
+    v = (v||'').trim();
+    if(!v) return false;
+    const digits = v.replace(/\D/g,'');
+    if(/^\d{8,15}$/.test(digits)) return true;               // phone number
+    if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return true;    // email
+    return false;
+  }
+
+  // ---------- handle email login (simulate) ----------
+  function handleEmailLogin(e){
+    e.preventDefault();
+    const id = document.getElementById('identifier').value.trim();
+    const pw = document.getElementById('password').value;
+    const btn = document.getElementById('submitBtn');
+
+    if(!isValidIdentifier(id)){
+      alert('Masukkan email atau nomor HP yang valid.');
+      return false;
+    }
+    if(!pw || pw.length < 6){
+      alert('Kata sandi minimal 6 karakter.');
+      return false;
+    }
+
+    // disable & simulate network
+    btn.disabled = true;
+    btn.textContent = 'Memeriksa...';
+
+    setTimeout(()=>{
+      btn.disabled = false;
+      btn.textContent = 'Masuk';
+      // simulasi sukses (ganti dengan fetch ke server Anda)
+      alert('Simulasi: kredensial dikirim ke server (ganti dengan API nyata).');
+      // contoh redirect:
+      // window.location.href = '/dashboard.html'
+    }, 900);
+
+    return false;
+  }
+
+  // ---------- QR simulation ----------
+  function refreshQr(){
+    // di implementasi nyata: generate token baru / request gambar QR baru dari server
+    const qrBox = document.getElementById('qrBox');
+    qrBox.animate([{ transform: 'scale(0.98)' }, { transform: 'scale(1)' }], { duration: 300, easing: 'ease-out' });
+    // tambahkan notifikasi kecil
+    alert('QR diperbarui (simulasi).');
+  }
+
+  function simulateQrSuccess(){
+    // alur nyata: server menandai session token sebagai "terverifikasi" setelah pemindaian
+    alert('Simulasi: pemindaian QR terdeteksi. Login berhasil.');
+    // contoh redirect:
+    // window.location.href = '/dashboard.html'
+  }
+
+  // Optional: keyboard accessibility: left/right to switch
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'ArrowLeft') activateTab('email');
+    if(e.key === 'ArrowRight') activateTab('qr');
+  });
+
+  // set initial focus to identifier for quick typing
+  window.addEventListener('load', ()=> {
+    const idInput = document.getElementById('identifier');
+    if(idInput) idInput.focus();
+  });
+</script>
+</body>
+</html>
